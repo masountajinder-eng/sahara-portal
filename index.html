@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahara - Unit Family Welfare Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins','Noto Sans Devanagari', sans-serif;
+  background: linear-gradient(135deg, #e8f0ea, #f6f9f4);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+  opacity: 0.08;
+  z-index: -1;
+}
+
+.lang-toggle {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: #344e41;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.container {
+  max-width: 920px;
+  margin: auto;
+  padding: 25px;
+}
+
+h1 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  color: #344e41;
+}
+
+.tagline {
+  text-align: center;
+  color: #588157;
+  font-size: 14px;
+}
+
+.confidential {
+  text-align: center;
+  background: #edf6f0;
+  border: 1px solid #a3b18a;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 15px auto;
+  max-width: 900px;
+}
+
+.card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 900px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+h3 { color: #3a5a40; }
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #cce3de;
+  background: #f8fbf9;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.option {
+  border: 2px solid #d8e2dc;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  background: #f8fbf9;
+}
+
+.option.active {
+  border-color: #588157;
+  background: #eaf4ec;
+}
+
+.option img { width: 50px; }
+
+.emergency {
+  background: #bc4749;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 20px auto;
+  max-width: 900px;
+  cursor: pointer;
+}
+
+.submit-btn {
+  display: block;
+  background: #344e41;
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  margin: 15px auto;
+  width: 900px;
+  max-width: 90%;
+}
+
+.modal {
+  z-index:1000;
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content {
+  background:white;
+  padding:20px;
+  border-radius:12px;
+}
+
+
+
+
+
+/* subcategory panel */
+.subcategories {
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  border-radius:12px;
+  background:#f1f7f3;
+}
+
+.sub-item {
+  padding:10px;
+  margin:5px 0;
+  border-radius:8px;
+  background:white;
+  border:1px solid #cce3de;
+  cursor:pointer;
+}
+
+.sub-item:hover {
+  background:#eaf4ec;
+}
+
+
+/* voice recorder */
+.voice-box {
+  margin-top:10px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.voice-btn {
+  padding:8px 12px;
+  border:none;
+  border-radius:8px;
+  background:#588157;
+  color:white;
+  cursor:pointer;
+}
+
+.voice-btn.stop {
+  background:#bc4749;
+}
+
+.audio-preview {
+  margin-top:10px;
+}
+
+</style>
+</head>
+<body>
+
+<img src="logo.png" style="position:absolute; top:20px; left:20px; width:140px; height:auto; opacity:0.85; mix-blend-mode:multiply;">
+
+
+
+<div class="lang-toggle" onclick="toggleLang()">हिंदी / EN</div>
+
+<h1 id="title">Sahara Portal</h1>
+<div class="tagline" id="tagline">Welfare & grievance redressal platform for unit families</div>
+
+<div class="confidential" id="confidential">All submissions can be made anonymously and will be handled with strict confidentiality.</div>
+
+<div class="card">
+<h3 id="basic">Basic Details</h3>
+<input id="name" placeholder="Name" required>
+<input id="rank" placeholder="Husband Rank & Name" required>
+<input id="contact" placeholder="Contact Number" required>
+<input id="address" placeholder="Address" required>
+</div>
+
+<div class="card">
+<h3 id="category">Select Category</h3>
+<div class="grid">
+<div class="option" onclick="selectOption(this)"><img src="https://img.icons8.com/color/96/food.png"><p id="ration">Ration</p></div>
+<div class="option" onclick="selectOption(this)"><img src="https://img.icons8.com/color/96/home.png"><p id="accommodation">Accommodation</p></div>
+<div class="option" onclick="selectOption(this)"><img src="https://img.icons8.com/color/96/family.png"><p id="welfare">Welfare</p></div>
+<div class="option" onclick="selectOption(this)"><img src="https://img.icons8.com/color/96/security-checked.png"><p id="safety">Safety</p></div>
+</div>
+
+<div class="subcategories" id="subcategories"></div>
+
+</div>
+
+<div class="card">
+<h3 id="desc">Describe Your Concern</h3>
+<textarea id="textarea" placeholder="Write your issue here..."></textarea>
+
+<div class="voice-box">
+  <button class="voice-btn" onclick="startRecording()">🎤 Record</button>
+  <button class="voice-btn stop" onclick="stopRecording()">⏹ Stop</button>
+</div>
+
+<audio id="audioPlayback" class="audio-preview" controls></audio>
+</div>
+
+<div class="emergency" id="emergency" onclick="openModal()">🚨 Emergency</div>
+<button class="submit-btn" id="submit">Submit</button>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<h3 id="emTitle">Emergency Contacts</h3>
+<p>CO: 98XXXXXX01</p>
+<p>2IC: 98XXXXXX02</p>
+<p>Adjt: 98XXXXXX03</p>
+<p>QM: 98XXXXXX04</p>
+<br>
+<button onclick="closeModal()" style="padding:8px 15px; border:none; background:#bc4749; color:white; border-radius:8px; cursor:pointer;">Close</button>
+</div>
+</div>
+
+<script>
+let isHindi=false;
+function toggleLang(){
+ isHindi=!isHindi;
+
+ document.getElementById('tagline').innerText=isHindi?"यूनिट परिवारों के कल्याण हेतु मंच":"Welfare & grievance redressal platform for unit families";
+ document.getElementById('basic').innerText=isHindi?"मूल विवरण":"Basic Details";
+ document.getElementById('category').innerText=isHindi?"श्रेणी चुनें":"Select Category";
+ document.getElementById('desc').innerText=isHindi?"अपनी समस्या लिखें":"Describe Your Concern";
+ document.getElementById('submit').innerText=isHindi?"जमा करें":"Submit";
+ document.getElementById('confidential').innerText=isHindi?"सभी शिकायतें गोपनीय रूप से दर्ज की जा सकती हैं":"All submissions can be made anonymously and will be handled with strict confidentiality.";
+
+ document.getElementById('ration').innerText=isHindi?"राशन":"Ration";
+ document.getElementById('accommodation').innerText=isHindi?"आवास":"Accommodation";
+ document.getElementById('welfare').innerText=isHindi?"कल्याण":"Welfare";
+ document.getElementById('safety').innerText=isHindi?"सुरक्षा":"Safety";
+
+ document.getElementById('emergency').innerText=isHindi?"🚨 आपातकालीन":"🚨 Emergency";
+ document.getElementById('emTitle').innerText=isHindi?"आपातकालीन":"Emergency";
+ document.getElementById('dv').innerText=isHindi?"घरेलू हिंसा":"Domestic Violence";
+ document.getElementById('med').innerText=isHindi?"चिकित्सा आपातकाल":"Medical Emergency";
+ document.getElementById('help').innerText=isHindi?"तत्काल सहायता":"Immediate Help";
+
+ document.getElementById('name').placeholder=isHindi?"नाम":"Name";
+ document.getElementById('rank').placeholder=isHindi?"पति का पद व नाम":"Husband Rank & Name";
+ document.getElementById('contact').placeholder=isHindi?"संपर्क नंबर":"Contact Number";
+ document.getElementById('address').placeholder=isHindi?"पता":"Address";
+ document.getElementById('textarea').placeholder=isHindi?"अपनी समस्या यहां लिखें...":"Write your issue here...";
+}
+
+function selectOption(el){
+ document.querySelectorAll('.option').forEach(e=>e.classList.remove('active'));
+ el.classList.add('active');
+
+ const category = el.innerText.trim();
+ const subDiv = document.getElementById('subcategories');
+ subDiv.style.display = 'block';
+
+ let items = [];
+
+ if(category.includes('Ration')){
+   items = ['Non-availability of ration','Poor quality','Delayed supply','CSD issues'];
+ }
+ else if(category.includes('Accommodation')){
+   items = ['Water supply','Electricity','Repairs','Sanitation issues'];
+ }
+ else if(category.includes('Welfare')){
+   items = ['Family issues','Financial stress','Counselling request','Children education'];
+ }
+ else if(category.includes('Safety')){
+   items = ['Harassment','Security concerns','Domestic safety','Neighbour disputes'];
+ }
+
+ subDiv.innerHTML = items.map(i => `<div class="sub-item">${i}</div>`).join('');
+}
+function openModal(){document.getElementById('modal').style.display='flex';}
+function closeModal(){document.getElementById('modal').style.display='none';}
+
+let mediaRecorder;
+let audioChunks = [];
+
+async function startRecording(){
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  mediaRecorder = new MediaRecorder(stream);
+  mediaRecorder.start();
+
+  audioChunks = [];
+
+  mediaRecorder.ondataavailable = event => {
+    audioChunks.push(event.data);
+  };
+}
+
+function stopRecording(){
+  if(mediaRecorder){
+    mediaRecorder.stop();
+
+    mediaRecorder.onstop = () => {
+      const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+      const audioUrl = URL.createObjectURL(audioBlob);
+      document.getElementById('audioPlayback').src = audioUrl;
+    };
+  }
+}
+
+</script>
+
+</body>
+</html>
